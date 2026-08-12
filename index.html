@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>ユーザー登録フォーム</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-100">
+    <div class="bg-white rounded shadow p-8 w-full max-w-md mx-auto mt-10">
+      <h1 class="text-xl font-bold mb-6">ユーザー登録</h1>
+
+
+<div>
+    <form id="RegistrationForm">
+
+    <label for="userName">お名前</label>
+  <input type="text" id="userName" name="userName" class="bg-blue-100 rounded p-2 w-full mb-4" placeholder="お名前を入力">
+</div>
+<div>
+    <label for="email">メールアドレス</label>
+    <input type="email" id="email" name="email" class="bg-blue-100 rounded p-2 w-full mb-4" placeholder="メールアドレスを入力">
+</div>
+<div>
+    <label for="password">パスワード</label>
+    <input type="password" id="password" name="password" class="bg-blue-100 rounded p-2 w-full mb-4" placeholder="パスワードを入力(8文字以上)">
+    </div>
+
+<div class="flex items-center">
+<input type="checkbox" id="agree">
+<label for="agree" class="text-sm text-blue-700">利用規約に同意する
+</label>
+</div>
+
+ <p id="message" class="text-sm font-medium"></p>
+
+  <button type="submit" class="bg-blue-500 text-white rounded">送信</button>
+
+</div>
+</form>
+
+<script>
+const form = document.getElementById('RegistrationForm');
+form.addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("userName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const agree = document.getElementById("agree").checked;
+
+        if (name === "") {
+          message.textContent = "お名前を入力してください";
+          message.className = "text-sm font-medium text-red-500";
+          return;
+        }
+
+        if (email === "") {
+          message.textContent = "メールアドレスを入力してください";
+          message.className = "text-sm text-red-500";
+          return;
+        }
+
+        if (password.length < 8) {
+          message.textContent = "パスワードは8文字以上で入力してください";
+          message.className = "text-sm  text-red-500";
+          return;
+        }
+
+        if (!agree) {
+          message.textContent = "利用規約に同意してください";
+          message.className = "text-sm  text-red-500";
+          return;
+        }
+      });
+
+       message.textContent = "登録完了！ようこそ、" + name + " さん！";
+        message.className = "text-sm  text-green-500";
+      });
+    </script>
+  </body>
+
+</html>
